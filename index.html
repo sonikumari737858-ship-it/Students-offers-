@@ -1,0 +1,179 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Student Smartphone Offer</title>
+    <style>
+        /* Website ka Design (CSS) */
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #f0f2f5; 
+            text-align: center; 
+            padding: 20px; 
+            margin: 0;
+        }
+        .container { 
+            background: white; 
+            max-width: 400px; 
+            margin: 50px auto; 
+            padding: 30px 20px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+        }
+        .step { display: none; } /* Hide all steps initially */
+        .active { display: block; } /* Show active step */
+        
+        input, select { 
+            width: 90%; 
+            padding: 12px; 
+            margin: 10px 0; 
+            border: 1px solid #ccc; 
+            border-radius: 5px; 
+            font-size: 14px;
+        }
+        button { 
+            width: 95%; 
+            padding: 14px; 
+            border: none; 
+            border-radius: 5px; 
+            font-size: 16px; 
+            font-weight: bold;
+            cursor: pointer; 
+            color: white; 
+            margin-top: 15px; 
+        }
+        .btn-blue { background-color: #007bff; }
+        .btn-blue:hover { background-color: #0056b3; }
+        .btn-green { background-color: #25D366; } /* Official WhatsApp Color */
+        .btn-green:hover { background-color: #1ebe5d; }
+        
+        /* Progress Bar Design */
+        .progress-container { 
+            width: 95%; 
+            background-color: #e0e0e0; 
+            border-radius: 10px; 
+            margin: 20px auto; 
+            overflow: hidden;
+        }
+        .progress-bar { 
+            width: 0%; 
+            height: 24px; 
+            background-color: #25D366; 
+            transition: width 0.4s ease; 
+        }
+        #progressText { 
+            font-size: 18px;
+            font-weight: bold; 
+            color: #d32f2f; /* Red color for visibility */
+            margin-top: 10px;
+        }
+        .success-msg { color: #25D366; font-size: 28px; font-weight: bold; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- STEP 1: First Screen -->
+        <div id="step1" class="step active">
+            <h2>🎓 Student Free Smartphone Program</h2>
+            <p>For Class 7th to 12th Students Only.</p>
+            <button class="btn-blue" onclick="nextStep(2)">Order The Phone</button>
+        </div>
+
+        <!-- STEP 2: Detail Form -->
+        <div id="step2" class="step">
+            <h2>Enter Your Details</h2>
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="tel" id="mobile" placeholder="Mobile Number" required>
+            
+            <select id="class" required>
+                <option value="">Select Class</option>
+                <option value="7th">Class 7th</option>
+                <option value="8th">Class 8th</option>
+                <option value="9th">Class 9th</option>
+                <option value="10th">Class 10th</option>
+                <option value="11th">Class 11th</option>
+                <option value="12th">Class 12th</option>
+            </select>
+
+            <input type="text" id="school" placeholder="School Name" required>
+            
+            <button class="btn-blue" onclick="submitForm()">Submit Details</button>
+        </div>
+
+        <!-- STEP 3: WhatsApp Share -->
+        <div id="step3" class="step">
+            <h2>Final Step</h2>
+            <p>Share this with 10 friends/groups on WhatsApp to confirm your order!</p>
+            
+            <div class="progress-container">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <!-- Yahan Percentage show hoga -->
+            <p id="progressText">0% Completed</p>
+            
+            <button class="btn-green" onclick="shareWhatsApp()">Share with WhatsApp</button>
+        </div>
+
+        <!-- STEP 4: Success Message -->
+        <div id="step4" class="step">
+            <div class="success-msg">🎉 Congratulations! 🎉</div>
+            <p><b>You win 1 smart phone!</b></p>
+            <p>Your details have been successfully recorded.</p>
+        </div>
+
+    </div>
+
+    <!-- Website ka Logic (JavaScript) -->
+    <script>
+        let shareCount = 0; // Share ki ginti 0 se shuru hogi
+
+        function nextStep(stepNumber) {
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            document.getElementById('step' + stepNumber).classList.add('active');
+        }
+
+        function submitForm() {
+            const name = document.getElementById('name').value;
+            const mobile = document.getElementById('mobile').value;
+            const studentClass = document.getElementById('class').value;
+            const school = document.getElementById('school').value;
+
+            if(name !== "" && mobile !== "" && studentClass !== "" && school !== "") {
+                nextStep(3);
+            } else {
+                alert("Please fill all the details carefully!");
+            }
+        }
+
+        function shareWhatsApp() {
+            if (shareCount < 10) {
+                // Tumhara custom WhatsApp message aur link (\n ka matlab hai nayi line)
+                const customMessage = "Mujhe ek smartphone mila hai padhai karne ke liye.\n\nLink: https://example.com/student-offer";
+                const shareText = encodeURIComponent(customMessage);
+                const whatsappUrl = `whatsapp://send?text=${shareText}`;
+                
+                // WhatsApp open karo
+                window.open(whatsappUrl, '_blank');
+                
+                // Ginti aur percentage badhao
+                shareCount++;
+                const percentage = shareCount * 10;
+                
+                // Screen par Progress Bar aur Percentage update karo
+                document.getElementById('progressBar').style.width = percentage + '%';
+                document.getElementById('progressText').innerText = percentage + '% Completed';
+
+                // Jab 100% (10 shares) ho jaye
+                if (shareCount === 10) {
+                    setTimeout(() => {
+                        nextStep(4);
+                    }, 1500); 
+                }
+            }
+        }
+    </script>
+</body>
+</html>
